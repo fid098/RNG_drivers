@@ -1,0 +1,140 @@
+In file included from hdr/include/asm/ioctl.h:1,
+                 from hdr/include/linux/ioctl.h:5,
+                 from hdr/include/misc/edu-rng-sync.h:5,
+                 from edu-rng-sync-test-suite.c:11:
+hdr/include/asm-generic/ioctl.h:69: warning: "_IOC" redefined
+   69 | #define _IOC(dir,type,nr,size) \
+      | 
+In file included from /usr/include/sys/ioctl.h:10,
+                 from edu-rng-sync-test-suite.c:8:
+/usr/include/bits/ioctl.h:1: note: this is the location of the previous definition
+    1 | #define _IOC(a,b,c,d) ( ((a)<<30) | ((b)<<8) | (c) | ((d)<<16) )
+      | 
+hdr/include/asm-generic/ioctl.h:83: warning: "_IO" redefined
+   83 | #define _IO(type,nr)            _IOC(_IOC_NONE,(type),(nr),0)
+      | 
+/usr/include/bits/ioctl.h:6: note: this is the location of the previous definition
+    6 | #define _IO(a,b) _IOC(_IOC_NONE,(a),(b),0)
+      | 
+hdr/include/asm-generic/ioctl.h:84: warning: "_IOR" redefined
+   84 | #define _IOR(type,nr,size)      _IOC(_IOC_READ,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:8: note: this is the location of the previous definition
+    8 | #define _IOR(a,b,c) _IOC(_IOC_READ,(a),(b),sizeof(c))
+      | 
+hdr/include/asm-generic/ioctl.h:85: warning: "_IOW" redefined
+   85 | #define _IOW(type,nr,size)      _IOC(_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:7: note: this is the location of the previous definition
+    7 | #define _IOW(a,b,c) _IOC(_IOC_WRITE,(a),(b),sizeof(c))
+      | 
+hdr/include/asm-generic/ioctl.h:86: warning: "_IOWR" redefined
+   86 | #define _IOWR(type,nr,size)     _IOC(_IOC_READ|_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:9: note: this is the location of the previous definition
+    9 | #define _IOWR(a,b,c) _IOC(_IOC_READ|_IOC_WRITE,(a),(b),sizeof(c))
+      | 
+[PASS] test_basic_random
+[PASS] test_multiple_randoms
+[PASS] test_seed_reproducibility
+[PASS] test_different_seeds
+[PASS] test_seed_zero
+[PASS] test_seed_max
+[PASS] test_invalid_ioctl
+[PASS] test_rand_bad_pointer
+[PASS] test_seed_bad_pointer
+[PASS] test_stress
+
+Passed: 10
+Failed: 0
+In file included from hdr/include/asm/ioctl.h:1,
+                 from hdr/include/linux/ioctl.h:5,
+                 from hdr/include/misc/edu-rng-async.h:5,
+                 from edu-rng-async-test-suite.c:10:
+hdr/include/asm-generic/ioctl.h:69: warning: "_IOC" redefined
+   69 | #define _IOC(dir,type,nr,size) \
+      | 
+In file included from /usr/include/sys/ioctl.h:10,
+                 from edu-rng-async-test-suite.c:8:
+/usr/include/bits/ioctl.h:1: note: this is the location of the previous definition
+    1 | #define _IOC(a,b,c,d) ( ((a)<<30) | ((b)<<8) | (c) | ((d)<<16) )
+      | 
+hdr/include/asm-generic/ioctl.h:83: warning: "_IO" redefined
+   83 | #define _IO(type,nr)            _IOC(_IOC_NONE,(type),(nr),0)
+      | 
+/usr/include/bits/ioctl.h:6: note: this is the location of the previous definition
+    6 | #define _IO(a,b) _IOC(_IOC_NONE,(a),(b),0)
+      | 
+hdr/include/asm-generic/ioctl.h:84: warning: "_IOR" redefined
+   84 | #define _IOR(type,nr,size)      _IOC(_IOC_READ,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:8: note: this is the location of the previous definition
+    8 | #define _IOR(a,b,c) _IOC(_IOC_READ,(a),(b),sizeof(c))
+      | 
+hdr/include/asm-generic/ioctl.h:85: warning: "_IOW" redefined
+   85 | #define _IOW(type,nr,size)      _IOC(_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:7: note: this is the location of the previous definition
+    7 | #define _IOW(a,b,c) _IOC(_IOC_WRITE,(a),(b),sizeof(c))
+      | 
+hdr/include/asm-generic/ioctl.h:86: warning: "_IOWR" redefined
+   86 | #define _IOWR(type,nr,size)     _IOC(_IOC_READ|_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:9: note: this is the location of the previous definition
+    9 | #define _IOWR(a,b,c) _IOC(_IOC_READ|_IOC_WRITE,(a),(b),sizeof(c))
+      | 
+[PASS] test_basic_random
+[PASS] test_multiple_randoms
+[PASS] test_seed_reproducibility
+[PASS] test_different_seeds
+[PASS] test_seed_zero
+[PASS] test_seed_max
+[PASS] test_invalid_ioctl
+[PASS] test_rand_bad_pointer
+[PASS] test_seed_bad_pointer
+[PASS] test_stress
+
+Passed: 10
+Failed: 0
+In file included from hdr/include/asm/ioctl.h:1,
+                 from hdr/include/linux/ioctl.h:5,
+                 from hdr/include/misc/edu-compressor.h:6,
+                 from edu-compressor-test.c:36:
+hdr/include/asm-generic/ioctl.h:69: warning: "_IOC" redefined
+   69 | #define _IOC(dir,type,nr,size) \
+      | 
+In file included from /usr/include/sys/ioctl.h:10,
+                 from edu-compressor-test.c:30:
+/usr/include/bits/ioctl.h:1: note: this is the location of the previous definition
+    1 | #define _IOC(a,b,c,d) ( ((a)<<30) | ((b)<<8) | (c) | ((d)<<16) )
+      | 
+hdr/include/asm-generic/ioctl.h:83: warning: "_IO" redefined
+   83 | #define _IO(type,nr)            _IOC(_IOC_NONE,(type),(nr),0)
+      | 
+/usr/include/bits/ioctl.h:6: note: this is the location of the previous definition
+    6 | #define _IO(a,b) _IOC(_IOC_NONE,(a),(b),0)
+      | 
+hdr/include/asm-generic/ioctl.h:84: warning: "_IOR" redefined
+   84 | #define _IOR(type,nr,size)      _IOC(_IOC_READ,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:8: note: this is the location of the previous definition
+    8 | #define _IOR(a,b,c) _IOC(_IOC_READ,(a),(b),sizeof(c))
+      | 
+hdr/include/asm-generic/ioctl.h:85: warning: "_IOW" redefined
+   85 | #define _IOW(type,nr,size)      _IOC(_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:7: note: this is the location of the previous definition
+    7 | #define _IOW(a,b,c) _IOC(_IOC_WRITE,(a),(b),sizeof(c))
+      | 
+hdr/include/asm-generic/ioctl.h:86: warning: "_IOWR" redefined
+   86 | #define _IOWR(type,nr,size)     _IOC(_IOC_READ|_IOC_WRITE,(type),(nr),(_IOC_TYPECHECK(size)))
+      | 
+/usr/include/bits/ioctl.h:9: note: this is the location of the previous definition
+    9 | #define _IOWR(a,b,c) _IOC(_IOC_READ|_IOC_WRITE,(a),(b),sizeof(c))
+      | 
+Compressed 918750 bytes to 406774 bytes using level 6.
+Device statistics: input=918750 output=406774 status=0x00000021 error=0
+Verification passed: '/tmp/in.txt' and '/tmp/in.out' are identical.
+Compressed 918750 bytes to 406774 bytes using level 9.
+Device statistics: input=918750 output=406774 status=0x00000021 error=0
+Verification passed: '/tmp/in.txt' and '/tmp/in9.out' are identical.

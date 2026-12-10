@@ -1,0 +1,7 @@
+[    0.994361] edu_compressor 0000:00:03.0: PCI INT A: no GSI
+[    0.996528] edu_compressor 0000:00:03.0: edu_compressor loaded: ID 0x4544434d version 0x00010000 buffer 32768 irq 11
+[    1.012599] edu_rng_async 0000:00:02.0: PCI INT A: no GSI
+[    1.014188] edu_rng_async 0000:00:02.0: edu_rng_async driver loaded (irq 10)
+[    1.016980] edu_rng_sync 0000:00:01.0: edu_rng_sync driver loaded
+[    2.451703] BEGIN EDU-RNG-SYNC TEST
+[    2.456470] END EDU-RNG-SYNC TEST

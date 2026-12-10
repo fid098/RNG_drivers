@@ -1,0 +1,26 @@
+TAP version 13
+1..23
+ok 1 - rng_sync_seed_deterministic # 3.0 ms
+ok 2 - rng_sync_seeds_differ # 0.5 ms
+ok 3 - rng_sync_bad_ioctl # 0.0 ms
+ok 4 - rng_sync_read_stream # 17.7 ms
+ok 5 - rng_sync_sysfs_counts # 2.4 ms
+ok 6 - rng_async_seed_deterministic # 50.8 ms
+ok 7 - rng_async_seeds_differ # 56.2 ms
+ok 8 - rng_async_bad_ioctl # 0.0 ms
+ok 9 - rng_async_read_stream # 1672.2 ms
+ok 10 - rng_async_concurrent_stress # 3277.8 ms
+ok 11 - rng_async_latency_stats # 0.0 ms
+ok 12 - comp_exclusive_open # 0.2 ms
+ok 13 - comp_invalid_level # 0.1 ms
+ok 14 - comp_bad_ioctl # 0.1 ms
+ok 15 - comp_nonblock_semantics # 0.1 ms
+ok 16 - comp_read_interruptible # 1000.9 ms
+ok 17 - comp_roundtrip_sizes # 5658.2 ms
+ok 18 - comp_all_levels # 6661.4 ms
+ok 19 - comp_all_corpora # 4237.5 ms
+ok 20 - comp_threads_match_poll # 2657.9 ms
+ok 21 - comp_stream_restart # 411.8 ms
+ok 22 - comp_stats_ioctl # 270.6 ms
+ok 23 - comp_sysfs_stats # 177.4 ms
+# 23/23 passed

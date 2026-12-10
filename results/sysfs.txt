@@ -1,0 +1,25 @@
+# /sys/class/edu_compressor/edu-compressor/stats
+busy_opens:2
+bytes_in:129302782
+bytes_out:39564518
+eagain:156
+hw_status:status=0x00000001 error=0 total_input=0 total_output=0
+io_errors:0
+irqs:4412
+irqs_unhandled:0
+output_buffers:1994
+ratio_permille:305
+read_waits:683
+streams:738
+submits:4048
+write_waits:15
+# /sys/class/edu_rng_async/edu_rng_async/stats
+irqs:132015
+irqs_unhandled:1367
+latency_avg_ns:1564610
+latency_max_ns:28648134
+latency_min_ns:1108564
+requests:132015
+timeouts:0
+# /sys/class/edu_rng_sync/edu_rng_sync/stats
+requests:2408227
