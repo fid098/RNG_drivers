@@ -1,0 +1,35 @@
+diff --git a/init/main.c b/init/main.c
+index 436d73261..95d542d35 100644
+--- a/init/main.c
++++ b/init/main.c
+@@ -1458,6 +1458,30 @@ static int __ref kernel_init(void *unused)
+ 	rcu_end_inkernel_boot();
+ 
+ 	do_sysctl_args();
++	
++	{	// EDU-RNG-SYNC boot test 
++		unsigned long bar = 0xfebd0000;      //physical address of the register block (BAR0)
++		unsigned long ran_reg_offset = 0x0;  //random number register with offset 0x0
++		unsigned long seed_reg_offset = 0x4; //seed register with offset 0x4
++		void __iomem *devmem; //pointer to the mapped device memory
++		int i, j;
++
++		printk("BEGIN EDU-RNG-SYNC TEST\n");
++		devmem = ioremap(bar, 4096); //map the bar to virtual address space, 4096 bytes (1 page)
++		if (devmem) {
++			//we run the test twice to see if it produce different sequences
++			for (i = 0; i < 2; i++) {
++				iowrite32(0x42, devmem + seed_reg_offset); //write the seed value to the seed register
++				for (j = 0; j < 5; j++)
++					printk("%u\n", ioread32(devmem + ran_reg_offset)); //read and print the random numbers
++			}
++			iounmap(devmem);
++		} else {
++			printk("EDU-RNG-SYNC: ioremap failed\n");
++		}
++		printk("END EDU-RNG-SYNC TEST\n");
++	}
++
+ 
+ 	if (ramdisk_execute_command) {
+ 		ret = run_init_process(ramdisk_execute_command);
