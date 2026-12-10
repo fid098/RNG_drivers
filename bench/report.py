@@ -74,8 +74,8 @@ def main():
     rd = [r for r in rows if r["bench"] == "rng_read"]
     if rd:
         md += ["## RNG `read()` streaming throughput", "",
-               table(["driver", "bytes", "buffer", "MB/s"],
-                     [[r["variant"], human(r["bytes"]), human(r["bufsz"]), f"{r['MBps']:,.2f}"] for r in rd]), ""]
+               table(["driver", "bytes", "buffer", "KB/s"],
+                     [[r["variant"], human(r["bytes"]), human(r["bufsz"]), f"{r['MBps'] * 1000:,.1f}"] for r in rd]), ""]
 
     ct = [r for r in rows if r["bench"] == "rng_contend"]
     if ct:

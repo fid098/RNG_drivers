@@ -59,6 +59,7 @@ if [[ $WHAT == bench || $WHAT == all ]]; then
 	log "running benchmarks (takes a while: the emulated compressor is slow)"
 	"${SSH[@]}" "cd shared-folder && ./edu-bench all" | tee "$OUT/bench.jsonl"
 	for d in edu_compressor/edu-compressor edu_rng_async/edu_rng_async edu_rng_sync/edu_rng_sync; do
+		echo "# /sys/class/$d/stats"
 		"${SSH[@]}" "cd /sys/class/$d/stats && grep -H . * 2>/dev/null" || true
 	done > "$OUT/sysfs.txt"
 fi
