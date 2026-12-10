@@ -1,5 +1,5 @@
 # User-space tools for the edu drivers. Build inside the lab VM (needs zlib):
-#   make            # edu-compress, edu-test
+#   make            # edu-compress, edu-bench, edu-test
 #   make check      # build + run the TAP test suite (root, inside the VM)
 CC      ?= cc
 CFLAGS  ?= -O2 -g
@@ -7,7 +7,7 @@ CFLAGS  += -std=gnu11 -Wall -Wextra -Wshadow -Wformat=2 -Werror \
            -I../kernel/include/uapi
 LDLIBS  += -lz -lpthread
 
-BINS := edu-compress edu-test
+BINS := edu-compress edu-bench edu-test
 
 all: $(BINS)
 
