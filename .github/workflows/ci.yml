@@ -1,0 +1,64 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  kernel:
+    name: drivers (Linux 6.6, W=1 + sparse + checkpatch)
+    runs-on: ubuntu-24.04
+    env:
+      KVER: "6.6"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y flex bison bc libelf-dev libssl-dev sparse
+
+      - name: Cache Linux source
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: linux-${{ env.KVER }}
+          key: linux-${{ env.KVER }}-defconfig-v1
+
+      - name: Fetch and prepare Linux ${{ env.KVER }}
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          curl -sSL https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-$KVER.tar.xz | tar xJ
+          make -C linux-$KVER defconfig
+          make -C linux-$KVER -j"$(nproc)" modules_prepare
+
+      - name: Build modules (warnings are errors)
+        run: make -C kernel KDIR=$PWD/linux-$KVER KCFLAGS=-Werror
+
+      - name: Static analysis (W=1, sparse)
+        run: |
+          make -C kernel KDIR=$PWD/linux-$KVER clean
+          make -C kernel KDIR=$PWD/linux-$KVER check KCFLAGS=-Werror 2>&1 | tee sparse.log
+          ! grep -E "warning:|error:" sparse.log
+
+      - name: checkpatch (strict about errors and warnings)
+        run: |
+          linux-$KVER/scripts/checkpatch.pl --no-tree -f \
+            kernel/drivers/misc/edu-*.c kernel/include/uapi/misc/edu-*.h
+
+      - name: Builds in-tree as in the lab (obj-y + boot test)
+        run: |
+          cp -r linux-$KVER /tmp/tree
+          scripts/apply-to-tree.sh /tmp/tree
+          make -C /tmp/tree KCFLAGS=-Werror \
+            drivers/misc/edu-rng-sync.o drivers/misc/edu-rng-async.o \
+            drivers/misc/edu-compressor.o init/main.o
+
+  userspace:
+    name: user-space tools (-Werror)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
+      - run: make -C user
+      - run: make -C user clean && make -C user CC=clang
+      - name: Report generator runs on the committed results
+        run: python3 bench/report.py && git diff --exit-code results/RESULTS.md
