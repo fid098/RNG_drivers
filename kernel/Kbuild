@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0
+# Out-of-tree build of the three edu drivers as loadable modules.
+# In-tree they are built-in (obj-y) via drivers/misc/Makefile; see scripts/.
+obj-m += drivers/misc/edu-rng-sync.o
+obj-m += drivers/misc/edu-rng-async.o
+obj-m += drivers/misc/edu-compressor.o
+
+# <uapi/misc/edu-*.h> lives in this tree, not in the kernel's
+ccflags-y += -I$(src)/include

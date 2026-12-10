@@ -1,0 +1,13 @@
+# build outputs
+user/*.o
+user/edu-compress
+user/edu-bench
+user/edu-test
+kernel/**/*.o
+kernel/**/*.ko
+kernel/**/*.mod
+kernel/**/*.mod.c
+kernel/**/.*.cmd
+kernel/Module.symvers
+kernel/modules.order
+__pycache__/
