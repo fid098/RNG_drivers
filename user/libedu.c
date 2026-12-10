@@ -22,6 +22,7 @@
 
 static __thread char errbuf[256];
 
+__attribute__((format(printf, 2, 3)))
 static int fail(int err, const char *fmt, ...)
 {
 	va_list ap;
