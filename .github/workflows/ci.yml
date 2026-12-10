@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       KVER: "6.6"
+      # The tree is only modules_prepare'd (no vmlinux), so there is no
+      # Module.symvers and modpost cannot resolve kernel exports. Report them
+      # as warnings: compile errors and compiler warnings still fail the job.
+      KBUILD_MODPOST_WARN: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -41,8 +45,9 @@ jobs:
 
       - name: checkpatch (strict about errors and warnings)
         run: |
+          # tracked sources only: the build leaves generated *.mod.c files behind
           linux-$KVER/scripts/checkpatch.pl --no-tree -f \
-            kernel/drivers/misc/edu-*.c kernel/include/uapi/misc/edu-*.h
+            $(git ls-files 'kernel/drivers/misc/*.c' 'kernel/include/uapi/misc/*.h')
 
       - name: Builds in-tree as in the lab (obj-y + boot test)
         run: |
